@@ -36,7 +36,7 @@ install -d -m 0755 %{buildroot}%{_sysconfdir}/systemd/system/sysinit.target.want
 ln -sf ../msm-firmware-loader.service %{buildroot}%{_sysconfdir}/systemd/system/sysinit.target.wants/msm-firmware-loader.service
 
 %post
-systemctl daemon-reload >/dev/null 2>&1 ||
+systemctl daemon-reload >/dev/null 2>&1 || :
 
 %preun
 if [ "$1" -eq 0 ]; then
